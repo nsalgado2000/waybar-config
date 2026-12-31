@@ -2,7 +2,7 @@
 {
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 22, // Altura parecida com a da swaybar
+    "height": 34, // Altura da barra
     // "width": 1280, // Waybar width
     "spacing": 0, // Módulos colados, separados por uma linha
     // Choose the order of the modules
