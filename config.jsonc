@@ -15,14 +15,14 @@
      //   "sway/window"
    // ],
     "modules-right": [
-        "clock",
-        "pulseaudio",
-        "network",
         "custom/wlsunset",
         // "idle_inhibitor", // Inibidor de tela: descomente para voltar
         "custom/warp",
         "power-profiles-daemon",
         "custom/turbo",
+        "clock",
+        "pulseaudio",
+        "network",
         "cpu",
         "memory",
         "custom/temperatura",
@@ -144,9 +144,9 @@
       "tooltip": true,
       "format-icons": {
         "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
+        "performance": "  Máximo",
+        "balanced": "  Normal",
+        "power-saver": "  Eco"
       }
     },
     "network": {
@@ -195,6 +195,7 @@
     },
 
     "custom/turbo": {
+        "format": "{} Turbo",
         "exec": "$HOME/.config/waybar/turbo.sh",
         "return-type": "json",
         "interval": 10,
@@ -203,6 +204,7 @@
     },
 
     "custom/warp": {
+        "format": "{} VPN",
         "exec": "$HOME/.config/waybar/warp.sh",
         "return-type": "json",
         "interval": 10,
@@ -210,12 +212,14 @@
         "on-click": "$HOME/.config/waybar/warp.sh alternar"
     },
 
-	"custom/wlsunset": {
-	        "format": "",
-	        "tooltip": true,
-	        "tooltip-format": "Alternar wlsunset",
-	        "on-click": "$HOME/.config/waybar/toggle_wlsunset.sh"
-	    },
+    "custom/wlsunset": {
+        "format": "{} Noturno",
+        "exec": "$HOME/.config/waybar/toggle_wlsunset.sh",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 11,
+        "on-click": "$HOME/.config/waybar/toggle_wlsunset.sh alternar"
+    },
     
     "custom/power": {
         "format" : "⏻ ",

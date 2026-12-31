@@ -69,7 +69,6 @@ window#waybar {
 }
 
 /* Cores do Nord por módulo */
-#custom-wlsunset { color: #ebcb8b; }
 #clock { color: #88c0d0; }
 #idle_inhibitor.activated { color: #ebcb8b; }
 #pulseaudio { color: #b48ead; }
@@ -84,26 +83,30 @@ window#waybar {
 #battery { color: #a3be8c; }
 
 /* Desligado fica apagado */
+#custom-wlsunset,
 #custom-warp,
 #custom-turbo,
 #idle_inhibitor.deactivated,
 #pulseaudio.muted {
-    color: alpha(@texto, 0.45);
+    color: alpha(@texto, 0.7);
 }
 
+#custom-wlsunset.ligado { color: #ebcb8b; }
 #custom-warp.ligada { color: #81a1c1; }
 #custom-warp.ligando { color: #ebcb8b; }
 #custom-turbo.ligado { color: #d08770; }
 #network.disconnected { color: #bf616a; }
 
-/* Espaço maior no começo de cada grupo:
-   som e rede | botões | sistema | brilho e bateria | bandeja */
+/* Separador no começo de cada grupo:
+   botões | data e hora | som e rede | sistema | brilho e bateria | bandeja */
+#clock,
 #pulseaudio,
-#custom-wlsunset,
 #cpu,
 #backlight,
 #tray {
-    margin-left: 28px;
+    margin: 7px 0 7px 12px;
+    padding-left: 22px;
+    border-left: 1px solid #4c566a;
 }
 
 /* Alertas */
