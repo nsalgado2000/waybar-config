@@ -11,26 +11,61 @@
         "sway/mode",
         "sway/scratchpad"
     ],
-   // "modules-center": [
-     //   "sway/window"
-   // ],
+    "modules-center": [
+        "sway/window"
+    ],
     "modules-right": [
-   		"custom/wlsunset",
-        "clock",
         "idle_inhibitor",
         "pulseaudio",
         "network",
-        "custom/warp",
         "power-profiles-daemon",
-        "custom/turbo",
         "cpu",
         "memory",
-        "custom/temperatura",
+        "temperature",
         "backlight",
+        "sway/language",
         "battery",
+        "clock",
         "tray"
     ],
-    
+    // Modules configuration
+    // "sway/workspaces": {
+    //     "disable-scroll": true,
+    //     "all-outputs": true,
+    //     "warp-on-scroll": false,
+    //     "format": "{name}: {icon}",
+    //     "format-icons": {
+    //         "1": "",
+    //         "2": "",
+    //         "3": "",
+    //         "4": "",
+    //         "5": "",
+    //         "urgent": "",
+    //         "focused": "",
+    //         "default": ""
+    //     }
+    // },
+    "niri/workspaces": {
+        "format": "{icon} {windows}",
+        "format-window-separator": " ",
+        "window-rewrite-default": "",
+        "window-rewrite": {
+            "app_id<firefox>": "",
+            "app_id<dolphin>": "",
+            "app_id<org.gnome.Nautilus>": "",
+            "app_id<thunar>": "",
+            "app_id<foot>": ""
+        },
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "active": "",
+            "default": ""
+        }
+    },
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
@@ -84,19 +119,18 @@
         }
     },
     "tray": {
-        "spacing": 10
+        // "icon-size": 21,
+        "spacing": 10,
+        // "icons": {
+        //   "blueman": "bluetooth",
+        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+        // }
     },
-
-    /* =============================================================================
-     * Configuração do Relógio Modificada
-     * ============================================================================= */
     "clock": {
-        // Exemplo:  18/05/2026   17:30
-        "format": " {:%d/%m/%Y   %H:%M}", 
+        // "timezone": "America/New_York",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%H:%M}" // Ao clicar, ele mostra apenas a hora (ou o que preferir)
+        "format-alt": "{:%Y-%m-%d}"
     },
-
     "cpu": {
         "format": "{usage}% ",
         "tooltip": false
@@ -105,24 +139,32 @@
         "format": "{}% "
     },
     "temperature": {
+        // "thermal-zone": 2,
+        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
         "critical-threshold": 80,
+        // "format-critical": "{temperatureC}°C {icon}",
         "format": "{temperatureC}°C {icon}",
         "format-icons": ["", "", ""]
     },
     "backlight": {
+        // "device": "acpi_video1",
         "format": "{percent}% {icon}",
-        "format-icons": ["🌑", "🌘", "🌗", "🌖", "🌕"]
+        "format-icons": ["🌑", "🌘", "🌗", "🌖", "🌕"],
+        "min-brightness": 1
     },
     "battery": {
         "states": {
+            // "good": 95,
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon} {power:.0f}W",
-        "format-full": "{capacity}% {icon} {power:.0f}W",
-        "format-charging": "{capacity}%  {power:.0f}W",
-        "format-plugged": "{capacity}%  {power:.0f}W",
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
         "format-alt": "{time} {icon}",
+        // "format-good": "", // An empty format will hide the module
+        // "format-full": "",
         "format-icons": ["", "", "", "", ""]
     },
     "battery#bat2": {
@@ -130,7 +172,7 @@
     },
     "power-profiles-daemon": {
       "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
       "tooltip": true,
       "format-icons": {
         "default": "",
@@ -140,6 +182,7 @@
       }
     },
     "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{essid} ({signalStrength}%) ",
         "format-ethernet": "{ipaddr}/{cidr} ",
         "tooltip-format": "{ifname} via {gwaddr} ",
@@ -148,6 +191,7 @@
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
+        // "scroll-step": 1, // %, can be a float
         "format": "{volume}% {icon} {format_source}",
         "format-bluetooth": "{volume}% {icon} {format_source}",
         "format-bluetooth-muted": " {icon} {format_source}",
@@ -174,49 +218,19 @@
             "default": "🎜"
         },
         "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null"
+        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
+        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
-
-    "custom/temperatura": {
-        "exec": "$HOME/.config/waybar/temperatura.sh",
-        "return-type": "json",
-        "interval": 5
-    },
-
-    "custom/turbo": {
-        "exec": "$HOME/.config/waybar/turbo.sh",
-        "return-type": "json",
-        "interval": 10,
-        "signal": 10,
-        "on-click": "$HOME/.config/waybar/turbo.sh alternar"
-    },
-
-    "custom/warp": {
-        "exec": "$HOME/.config/waybar/warp.sh",
-        "return-type": "json",
-        "interval": 10,
-        "signal": 9,
-        "on-click": "$HOME/.config/waybar/warp.sh alternar"
-    },
-
-	"custom/wlsunset": {
-	        "format": "",
-	        "tooltip": true,
-	        "tooltip-format": "Alternar wlsunset",
-	        "on-click": "$HOME/.config/waybar/toggle_wlsunset.sh"
-	    },
-    
     "custom/power": {
         "format" : "⏻ ",
-        "tooltip": false,
-        "menu": "on-click",
-        "menu-file": "$HOME/.config/waybar/power_menu.xml",
-        "menu-actions": {
-            "shutdown": "shutdown",
-            "reboot": "reboot",
-            "suspend": "systemctl suspend",
-            "hibernate": "systemctl hibernate"
-        }
+		"tooltip": false,
+		"menu": "on-click",
+		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+		"menu-actions": {
+			"shutdown": "shutdown",
+			"reboot": "reboot",
+			"suspend": "systemctl suspend",
+			"hibernate": "systemctl hibernate"
+		}
     }
 }
-

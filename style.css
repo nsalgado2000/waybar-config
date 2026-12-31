@@ -1,5 +1,5 @@
 * {
-    font-family: 'Noto Sans Mono', 'Font Awesome 7 Free', 'Font Awesome 7 Brands', 'JetBrainsMono Nerd Font', monospace;
+    font-family: 'Noto Sans Mono', 'Font Awesome 7 Free', 'Font Awesome 7 Brands', monospace;
     font-size: 13px;
 }
 
@@ -327,48 +327,4 @@ label:focus {
 
 #privacy-item.location {
     background-color: #00afff;
-}
-
-/* =============================================================================
- * Módulos próprios, no mesmo estilo do padrão da Waybar
- * ============================================================================= */
-#custom-wlsunset,
-#custom-warp,
-#custom-turbo,
-#custom-temperatura {
-    padding: 0 10px;
-    color: #ffffff;
-}
-
-#custom-wlsunset {
-    background-color: #f0932b;
-}
-
-#custom-warp {
-    background-color: #64727D; /* Desligada */
-}
-
-#custom-warp.ligada {
-    background-color: #26A65B;
-}
-
-#custom-warp.ligando {
-    background-color: #f1c40f;
-    color: #000000;
-}
-
-#custom-turbo {
-    background-color: #64727D; /* Desligado */
-}
-
-#custom-turbo.ligado {
-    background-color: #f53c3c;
-}
-
-#custom-temperatura {
-    background-color: #f0932b;
-}
-
-#custom-temperatura.critical {
-    background-color: #eb4d4b;
 }
