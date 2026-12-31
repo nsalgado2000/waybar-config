@@ -1,0 +1,266 @@
+/* =============================================================================
+ * Variáveis de Cor (A "Mágica" do seu tema)
+ * Para mudar a cor principal do sistema, altere apenas a linha 'base-accent'
+ * ============================================================================= */
+@define-color base-accent #89b4fa;
+@define-color base-bg rgba(20, 20, 30, 0.92);
+@define-color base-urgent #f38ba8;
+@define-color base-text #cdd6f4;
+@define-color base-on-accent #11111b;
+
+/* =============================================================================
+ * Configurações Globais e Fonte
+ * ============================================================================= */
+* {
+    font-family: 'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Font Awesome 7 Free', 'Font Awesome 6 Free', monospace;
+    font-size: 16px; /* Aumentado de 13px para 16px */
+    font-weight: bold;
+    border: none;
+    min-height: 0;
+}
+
+/* Janela Principal da Barra (Estilo Painel Flutuante / Dark Glass) */
+window#waybar {
+    /* Fundo escuro translúcido elegante */
+    background-color: @base-bg; 
+
+    /* Borda superior sutil para simular o reflexo da luz no vidro */
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    
+    /* Sombra projetada para dar efeito de profundidade (flutuação) */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    
+    color: @base-text;
+    transition-property: background-color;
+    transition-duration: .5s;
+    
+    /* Margens um pouco maiores para equilibrar com o tamanho da barra */
+    margin: 8px 12px 0 12px;
+    border-radius: 14px; /* Aumentado para acompanhar o tamanho global */
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* =============================================================================
+ * Workspaces (Áreas de Trabalho) - Com Efeito Elástico de Chegada
+ * ============================================================================= */
+#workspaces {
+    background-color: rgba(0, 0, 0, 0.25);
+    margin: 5px 10px;
+    padding: 0 6px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#workspaces button {
+    padding: 4px 12px; /* Aumentado o espaçamento interno do botão */
+    color: rgba(205, 214, 244, 0.5);
+    background-color: transparent;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+    margin: 4px 2px;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: @base-text;
+}
+
+/* O truque acontece aqui: quando ganha o foco, a animação 'pop' é disparada */
+#workspaces button.focused, 
+#workspaces button.active {
+    background-color: @base-accent;
+    color: @base-on-accent;
+    box-shadow: 0 0 10px alpha(@base-accent, 0.4);
+    
+    /* Dispara a animação abaixo por 0.2 segundos de forma suave */
+    animation: pop 0.2s ease-in-out;
+}
+
+#workspaces button.urgent {
+    background-color: @base-urgent;
+    color: @base-on-accent;
+}
+
+/* =============================================================================
+ * Definição da Animação da Chacoalhadinha / Pop Elástico
+ * ============================================================================= */
+@keyframes pop {
+    0% {
+        padding: 4px 12px; /* Reajustado para o novo tamanho padrão */
+    }
+    50% {
+        padding: 4px 20px; /* Estica proporcionalmente no susto */
+    }
+    100% {
+        padding: 4px 12px; /* Volta para o tamanho normal e repousa */
+    }
+}
+
+/* =============================================================================
+ * Estilização dos Módulos - Cápsulas Individuais
+ * ============================================================================= */
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#custom-temperatura,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#power-profiles-daemon,
+#mpd,
+#language,
+#keyboard-state,
+#privacy {
+    padding: 0 16px; /* Aumentado de 12px para 16px para dar respiro aos itens maiores */
+    margin: 5px 4px; /* Ajuste sutil na margem externa */
+    
+    /* Fundo sutil para cada módulo se destacar do painel principal */
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px; /* Arredondamento maior acompanhando o crescimento */
+    color: @base-text;
+    
+    /* Borda fina interna para o visual glass */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#custom-wlsunset {
+    padding: 0 16px;
+    margin: 5px 4px; 
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px; 
+    color: @base-text;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Margens e Texto da Janela Ativa */
+#window {
+    color: rgba(166, 173, 200, 0.9);
+    margin: 0 12px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* =============================================================================
+ * Cores dos Ícones e Textos (Paleta Pastel / Catppuccin)
+ * ============================================================================= */
+
+#clock { 
+    color: #cba6f7; /* Violeta */
+}
+
+/* Bateria */
+#battery { 
+    color: #a6e3a1; /* Verde */
+}
+
+#battery.charging, 
+#battery.plugged { 
+    color: #a6e3a1; 
+    border-bottom: 2px solid #a6e3a1; 
+}
+
+@keyframes blink {
+    to { 
+        background-color: alpha(@base-urgent, 0.5); 
+        color: @base-on-accent; 
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: alpha(@base-urgent, 0.2);
+    color: @base-urgent;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* Hardware */
+#cpu { color: #84a0c6; } 
+#memory { color: #f9e2af; } /* Amarelo Pastel */
+#disk { color: #f2cdcd; }
+#temperature, #custom-temperatura { color: #fab387; } /* Laranja */
+
+#temperature.critical, #custom-temperatura.critical { 
+    background-color: @base-urgent; 
+    color: @base-on-accent; 
+}
+
+/* Conectividade e Áudio */
+#backlight { color: #94e2d5; }
+#network { color: @base-accent; }
+
+#network.disconnected { 
+    color: @base-urgent; 
+    border-bottom: 2px solid @base-urgent; 
+}
+
+#pulseaudio { color: #f9e2af; }
+#pulseaudio.muted { 
+    color: #585b70; 
+    background-color: rgba(0, 0, 0, 0.15); 
+}
+
+#wireplumber { color: #f9e2af; }
+#wireplumber.muted { color: #585b70; }
+
+/* Outros Componentes */
+#tray { 
+    background-color: rgba(0, 0, 0, 0.2); 
+}
+
+#idle_inhibitor { color: #ffe0e0; }
+#idle_inhibitor.activated { color: @base-urgent; }
+#mode { background-color: #fab387; color: @base-on-accent; }
+
+/* Privacidade (Indicadores de Microfone, Câmera, etc.) */
+#privacy-item.screenshare { background-color: rgba(250, 179, 135, 0.15); color: #fab387; }
+#privacy-item.audio-in { background-color: rgba(166, 227, 161, 0.15); color: #a6e3a1; }
+#privacy-item.audio-out { background-color: alpha(@base-accent, 0.15); color: @base-accent; }
+
+
+/* Botão do Modo Noturno (wlsunset) */
+#custom-wlsunset { 
+    color: #fab387; /* Tom pêssego/laranja pastel */
+}
+
+#custom-wlsunset:hover {
+    background-color: rgba(250, 179, 135, 0.2); /* Fundo dá um brilho laranja ao passar o mouse */
+}
+
+/* Botão da VPN (WARP) */
+#custom-warp {
+    padding: 0 16px;
+    margin: 5px 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #585b70; /* Desligada */
+}
+#custom-warp.ligada { color: #a6e3a1; } /* Verde */
+#custom-warp.ligando { color: #f9e2af; }
+#custom-warp:hover { background-color: rgba(255, 255, 255, 0.12); }
+
+/* Botão do turbo do processador */
+#custom-turbo {
+    padding: 0 16px;
+    margin: 5px 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #585b70; /* Desligado */
+}
+#custom-turbo.ligado { color: #fab387; } /* Laranja */
+#custom-turbo:hover { background-color: rgba(255, 255, 255, 0.12); }
