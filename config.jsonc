@@ -2,9 +2,9 @@
 {
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 34, // Altura da barra
+    "height": 37, // Altura da barra
     // "width": 1280, // Waybar width
-    "spacing": 0, // Módulos colados, separados por uma linha
+    "spacing": 0, // Espaço entre módulos definido no style.css
     // Choose the order of the modules
     "modules-left": [
         "sway/workspaces",
@@ -15,11 +15,11 @@
      //   "sway/window"
    // ],
     "modules-right": [
-   		"custom/wlsunset",
         "clock",
-        "idle_inhibitor",
         "pulseaudio",
         "network",
+        "custom/wlsunset",
+        // "idle_inhibitor", // Inibidor de tela: descomente para voltar
         "custom/warp",
         "power-profiles-daemon",
         "custom/turbo",
@@ -38,6 +38,16 @@
         "format-icons": {
             "locked": "",
             "unlocked": ""
+        }
+    },
+    // Nomes dos workspaces como no i3 (só na exibição; no Sway continuam 1, 2, 3...)
+    "sway/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1: Main",
+            "2": "2: Second",
+            "3": "3: Consoles",
+            "4": "4: Other"
         }
     },
     "sway/mode": {
@@ -111,7 +121,7 @@
     },
     "backlight": {
         "format": "{percent}% {icon}",
-        "format-icons": ["🌑", "🌘", "🌗", "🌖", "🌕"]
+        "format-icons": ["󰃞", "󰃟", "󰃠"]
     },
     "battery": {
         "states": {
@@ -140,7 +150,8 @@
       }
     },
     "network": {
-        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-wifi": "  {signalStrength}%",
+        "tooltip-format-wifi": "{essid}",
         "format-ethernet": "{ipaddr}/{cidr} ",
         "tooltip-format": "{ifname} via {gwaddr} ",
         "format-linked": "{ifname} (No IP) ",
@@ -152,7 +163,7 @@
         "format-bluetooth": "{volume}% {icon} {format_source}",
         "format-bluetooth-muted": " {icon} {format_source}",
         "format-muted": " {format_source}",
-        "format-source": "{volume}% ",
+        "format-source": "",
         "format-source-muted": "",
         "format-icons": {
             "headphone": "",
